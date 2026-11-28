@@ -23,6 +23,10 @@ jobs:
         run: javac Main.java
 
       - name: Build Docker Image
-        run: docker build -t student-app .
+        run: docker build -t ${{secrets.DOCKER_NAME}}/st-app .
+
       - name: "docker login"
         run: docker login --username ${{secrets.DOCKER_NAME}} --password ${{secrets.DOCKER_TOKEN}}
+
+      - name: "push to dockerhub"
+        run: docker puch ${{secrets.DOCKER_NAME}}/st-app
