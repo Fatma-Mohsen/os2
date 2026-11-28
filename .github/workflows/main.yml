@@ -1,1 +1,26 @@
+name: Java Docker Build
 
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build Java Application
+        run: javac Main.java
+
+      - name: Build Docker Image
+        run: docker build -t student-app .
